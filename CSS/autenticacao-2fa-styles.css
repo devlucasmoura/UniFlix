@@ -1,0 +1,70 @@
+.form-2fa {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-2fa .form-group {
+    margin-bottom: 15px;
+}
+
+.form-2fa label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #fff; 
+}
+
+.form-2fa select,
+.form-2fa input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #1a1a1a; 
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.form-2fa select option {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+.btn-2fa {
+    background-color: #00ff00; 
+    color: #000;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-2fa:hover {
+    background-color: #00dd00;
+}
+
+
+.cadastro-container {
+    display: flex;
+    justify-content: center;
+    max-width: 1280px; 
+    margin: 40px auto; 
+    padding: 30px;
+    background-color: #141414; 
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.form-section h2 {
+    color: #00ff00;
+    margin-bottom: 10px;
+}
+
+.form-section p.form-subtitle {
+    color: #aaa;
+    margin-bottom: 20px;
+}

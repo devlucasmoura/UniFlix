@@ -1,0 +1,741 @@
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Header/Navigation */
+.header {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ff00;
+    letter-spacing: 2px;
+}
+
+/* Botão Início ao lado do logo */
+.nav-btn.btn-inicio {
+    border: 2px solid #00ff00;
+    background-color: transparent;
+    color: #00ff00;
+    font-weight: bold;
+    padding: 6px 15px;
+}
+
+.nav-btn.btn-inicio:hover {
+    background-color: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+    border-color: #00ff00;
+}
+
+/* Botão Filmes com borda verde */
+.nav-btn.btn-filmes {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border: 2px solid #00ff00 !important;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.nav-btn.btn-filmes:hover,
+.nav-btn.btn-filmes:visited,
+.nav-btn.btn-filmes:link,
+.nav-btn.btn-filmes:active,
+.nav-btn.btn-filmes:focus {
+    text-decoration: none !important;
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border-color: #00ff00 !important;
+}
+
+.nav-btn.btn-filmes:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.02);
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.nav-btn:hover {
+    background-color: #333;
+    color: #00ff00;
+}
+
+.nav-btn.active {
+    background-color: #00ff00;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Botões Perfil e Planos com borda cinza */
+.nav-btn[href*="configuracoes"],
+.nav-btn[href*="planos"],
+.nav-btn.btn-perfil,
+.nav-btn.btn-planos {
+    border: 2px solid #666 !important;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.nav-btn[href*="configuracoes"]:hover,
+.nav-btn[href*="planos"]:hover,
+.nav-btn.btn-perfil:hover,
+.nav-btn.btn-planos:hover {
+    background-color: rgba(102, 102, 102, 0.1) !important;
+    color: #ffffff !important;
+    border-color: #888 !important;
+}
+
+.nav-btn[href*="configuracoes"].active,
+.nav-btn[href*="planos"].active,
+.nav-btn.btn-perfil.active,
+.nav-btn.btn-planos.active {
+    background-color: rgba(102, 102, 102, 0.2) !important;
+    color: #ffffff !important;
+    border-color: #999 !important;
+}
+
+.search-input {
+    background-color: #333;
+    color: #ffffff;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #00ff00;
+    background-color: #222;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.notification-icon {
+    font-size: 18px;
+}
+
+/* Container para botões de autenticação no header */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Container para informações do usuário quando logado */
+.user-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Estilos para informações do usuário e botões de login/logout */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(0, 255, 0, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.user-name {
+    color: #00ff00;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-login-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-login-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+.btn-cadastro-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-cadastro-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #ff4444 !important;
+    border: 1px solid #ff4444;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 68, 68, 0.1) !important;
+    color: #ff6666 !important;
+}
+
+.user-container .user-info {
+    margin: 0;
+    padding: 8px 20px;
+    min-width: 150px;
+    justify-content: center;
+}
+
+.user-container .user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 60px 0 30px;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.page-header p {
+    color: #999;
+    font-size: 18px;
+}
+
+/* Promo Banner */
+.promo-banner {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 40px;
+    background-color: rgba(0, 255, 0, 0.1);
+    border: 1px solid #00ff00;
+    border-radius: 4px;
+    color: #00ff00;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Plans Section */
+.plans-section {
+    padding: 40px 0;
+}
+
+.plans-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.plan-card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.plan-card:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.plan-card.premium {
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.15);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00ff00;
+    color: #000;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.plan-header {
+    margin-bottom: 20px;
+}
+
+.plan-header h2 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 42px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+.period {
+    color: #999;
+    font-size: 16px;
+}
+
+.plan-description {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.plan-features li {
+    padding: 10px 0;
+    color: #ccc;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check {
+    color: #00ff00;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-plan {
+    background-color: transparent;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-plan:hover {
+    background-color: #00ff00;
+    color: #000;
+    transform: scale(1.02);
+}
+
+.btn-plan-primary {
+    background-color: #00ff00;
+    color: #000;
+    border-color: #00ff00;
+}
+
+.btn-plan-primary:hover {
+    background-color: #00dd00;
+    border-color: #00dd00;
+}
+
+/* Benefits Section */
+.benefits-section {
+    padding: 60px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.benefits-section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.benefit-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.benefit-item .check {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.benefit-item p {
+    color: #ccc;
+    font-size: 16px;
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: 60px 0;
+}
+
+.faq-section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.faq-item {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: #00ff00;
+    background-color: rgba(0, 255, 0, 0.05);
+}
+
+.faq-item h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.faq-item p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #333;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: #00ff00;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-section p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #00ff00;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .plans-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+        order: 3;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .page-header p {
+        font-size: 16px;
+    }
+
+    .plans-container {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-card {
+        padding: 25px;
+    }
+
+    .price {
+        font-size: 32px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-item {
+        gap: 12px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .page-header {
+        padding: 40px 0 20px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .page-header p {
+        font-size: 14px;
+    }
+
+    .promo-banner {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .plans-section {
+        padding: 20px 0;
+    }
+
+    .plan-card {
+        padding: 20px;
+    }
+
+    .plan-header h2 {
+        font-size: 24px;
+    }
+
+    .price {
+        font-size: 28px;
+    }
+
+    .plan-features li {
+        padding: 8px 0;
+        font-size: 13px;
+    }
+
+    .btn-plan {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .benefits-section {
+        padding: 40px 0;
+    }
+
+    .benefits-section h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .benefit-item p {
+        font-size: 14px;
+    }
+
+    .faq-section {
+        padding: 40px 0;
+    }
+
+    .faq-section h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .faq-item {
+        padding: 20px;
+    }
+
+    .faq-item h3 {
+        font-size: 15px;
+    }
+
+    .faq-item p {
+        font-size: 13px;
+    }
+}
+

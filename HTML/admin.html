@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - UniFlix</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../../CSS/catalogo-styles.css">
+    <link rel="stylesheet" href="../CSS/admin-styles.css">
+            <link rel="icon" href="../IMG/icone.png" type="image/x-icon">
+    <link rel="stylesheet" href="../CSS/notifications.css">
+    <link rel="stylesheet" href="../CSS/accessibility.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">UniFlix</div>
+                <a class="nav-btn btn-inicio" href="../index.html">Início</a>
+            </div>
+            <nav class="nav" id="nav">
+                <a class="nav-btn active" href="admin.html">Admin</a>
+                <input type="text" class="search-input" placeholder="Buscar filmes, séries...">
+                <a class="nav-btn notification-icon">🔔</a>
+                <a class="nav-btn btn-filmes" href="catalogo.html">Filmes</a>
+                <a class="nav-btn btn-planos" href="planos.html">Planos</a>
+                <a class="nav-btn btn-perfil" href="configuracoes.html" style="display: none;">Perfil</a>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="admin-main-content">
+        <div class="admin-header">
+            <h1>Painel Administrativo</h1>
+            <p>Gerencie usuários, conteúdo e monitore estatísticas da plataforma</p>
+        </div>
+
+        <div class="admin-nav">
+            <a class="admin-nav-btn active" href="#" id="dashboard-tab">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a class="admin-nav-btn" href="#" id="users-tab">
+                <i class="fas fa-users"></i> Usuários
+            </a>
+            <a class="admin-nav-btn" href="#" id="content-tab">
+                <i class="fas fa-film"></i> Conteúdo
+            </a>
+            <a class="admin-nav-btn" href="#" id="logs-tab">
+                <i class="fas fa-lock"></i> Logs 2FA
+            </a>
+            <a class="admin-nav-btn" href="#" id="add-tab">
+                <i class="fas fa-plus"></i> Adicionar
+            </a>
+        </div>
+
+        <section id="dashboard-content" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Usuários Ativos</div>
+                    <div class="stat-value">12,437</div>
+                    <div class="stat-footer">
+                        <div class="stat-change positive">+8.2%</div>
+                        <div class="stat-icon"><i class="fas fa-user-friends"></i></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total de Conteúdo</div>
+                    <div class="stat-value">1,256</div>
+                    <div class="stat-footer">
+                        <div class="stat-change positive">+12</div>
+                        <div class="stat-icon"><i class="fas fa-th-large"></i></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title">Horas Assistidas</div>
+                    <div class="stat-value">89,432h</div>
+                    <div class="stat-footer">
+                        <div class="stat-change positive">+15.3%</div>
+                        <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title">Receita Mensal</div>
+                    <div class="stat-value">R$ 284,750</div>
+                    <div class="stat-footer">
+                        <div class="stat-change positive">+22.1%</div>
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="content-sections-grid">
+                <div class="content-section-card">
+                    <h3>Conteúdo Mais Assistido</h3>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">Ação Explosiva</div>
+                            <div class="item-subtitle">Filme • Ação</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">8.542</div>
+                            <div class="item-subtitle">visualizações</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">Série Thriller</div>
+                            <div class="item-subtitle">Série • Thriller</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">12.340</div>
+                            <div class="item-subtitle">visualizações</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">Comédia Romântica</div>
+                            <div class="item-subtitle">Filme • Comédia</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">6.721</div>
+                            <div class="item-subtitle">visualizações</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-section-card">
+                    <h3>Novos Usuários</h3>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">João Silva</div>
+                            <div class="item-subtitle">joao@email.com</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">Premium</div>
+                            <div class="item-date">15/03/2024</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">Maria Santos</div>
+                            <div class="item-subtitle">maria@email.com</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">Família</div>
+                            <div class="item-date">22/02/2024</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <div class="item-title">Pedro Costa</div>
+                            <div class="item-subtitle">pedro@email.com</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-value">Básico</div>
+                            <div class="item-date">10/01/2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="users-content" class="admin-section">
+            <div class="content-section-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Gerenciar Usuários</h3>
+                    <a href="admin_usuarios_pdf.php" target="_blank" class="btn-pdf-download" style="background-color: #dc3545; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+                        📄 Baixar PDF
+                    </a>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar por nome ou CPF..." class="search-input-admin">
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th class="th-cpf" style="text-align: center;">CPF</th>
+                                <th class="th-email" style="text-align: center;">Email</th>
+                                <th>Plano</th>
+                                <th class="th-2fa">2FA</th>
+                                <th>Status</th>
+                                <th class="th-data-entrada" style="text-align: center;">Data de Entrada</th>
+                                <th class="th-acoes" style="text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Os dados serão carregados dinamicamente via JavaScript -->
+                            <tr>
+                                <td colspan="8" style="text-align: center;">Carregando usuários...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-content" class="admin-section">
+            <div class="content-section-card">
+                <h3>Gerenciar Conteúdo</h3>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Tipo</th>
+                                <th>Gênero</th>
+                                <th>Visualizações</th>
+                                <th>Avaliação</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ação Explosiva</td>
+                                <td>Filme</td>
+                                <td>Ação</td>
+                                <td>8.542</td>
+                                <td>4.8/5</td>
+                                <td><span class="badge badge-published">Publicado</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Série Thriller</td>
+                                <td>Série</td>
+                                <td>Thriller</td>
+                                <td>12.340</td>
+                                <td>4.6/5</td>
+                                <td><span class="badge badge-published">Publicado</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Comédia Romântica</td>
+                                <td>Filme</td>
+                                <td>Comédia</td>
+                                <td>6.721</td>
+                                <td>4.3/5</td>
+                                <td><span class="badge badge-draft">Rascunho</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Documentário Natureza</td>
+                                <td>Documentário</td>
+                                <td>Documentário</td>
+                                <td>4.567</td>
+                                <td>4.9/5</td>
+                                <td><span class="badge badge-published">Publicado</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="logs-content" class="admin-section">
+            <div class="content-section-card">
+                <h3>Logs de Autenticação (2FA)</h3>
+                <div class="logs-filter-container">
+                    <div class="logs-search-box">
+                        <input type="text" id="logs-search-input" placeholder="Digite para buscar..." class="search-input-admin">
+                    </div>
+                    <div class="filter-select-container">
+                        <label for="logs-filter-type">Filtrar por:</label>
+                        <select id="logs-filter-type" class="filter-select">
+                            <option value="all">Todos</option>
+                            <option value="nome">Nome do Usuário</option>
+                            <option value="cpf">CPF</option>
+                        </select>
+                    </div>
+                    <button id="logs-search-btn" class="btn-search-logs">
+                        🔍 Buscar
+                    </button>
+                    <button id="logs-clear-btn" class="btn-clear-logs">
+                        Limpar
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Data e Hora</th>
+                                <th>Nome do Usuário</th>
+                                <th class="th-cpf-logs" style="text-align: center;">CPF</th>
+                                <th class="th-2fa-logs" style="text-align: center;">Fator de Autenticação (2FA)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Os dados serão carregados dinamicamente via JavaScript -->
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Carregando logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Paginação de Logs -->
+                <div id="logs-pagination" class="pagination-container" style="display: none; margin-top: 20px; text-align: center;"></div>
+            </div>
+        </section>
+
+        <section id="add-content" class="admin-section">
+            <div class="content-section-card">
+                <h3>Adicionar Novo Conteúdo</h3>
+                <form class="form-add-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Título</label>
+                            <input type="text" id="title" placeholder="Digite o título" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Ano</label>
+                            <input type="number" id="year" placeholder="2024" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Tipo</label>
+                            <select id="type" class="form-input">
+                                <option value="">Selecione o tipo</option>
+                                <option value="filme">Filme</option>
+                                <option value="serie">Série</option>
+                                <option value="documentario">Documentário</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="genre">Gênero</label>
+                            <select id="genre" class="form-input">
+                                <option value="">Selecione o gênero</option>
+                                <option value="acao">Ação</option>
+                                <option value="comedia">Comédia</option>
+                                <option value="thriller">Thriller</option>
+                                <option value="romance">Romance</option>
+                                <option value="drama">Drama</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image-url">URL da Imagem</label>
+                        <input type="url" id="image-url" placeholder="https://exemplo.com/imagem.jpg" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" placeholder="Digite a descrição do conteúdo..." class="form-input form-textarea"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Publicar Agora</button>
+                        <button type="button" class="btn-draft">Salvar como Rascunho</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>UniFlix</h4>
+                <p>A melhor plataforma de streaming com o melhor catálogo completo e atualizações permanentes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="configuracoes.html">Perfil</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Admin</h4>
+                <ul>
+                    <li><a href="admin.html">Modo Administrador</a></li>
+                    <li><a href="admin.html" class="active-admin">Acessar Painel Admin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 UniFlix. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../JS/notifications.js"></script>
+    <script src="../JS/hamburguer.js"></script>
+    <script src="../JS/admin.js"></script>
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/accessibility.js"></script>
+</body>
+</html>

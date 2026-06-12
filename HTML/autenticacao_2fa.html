@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autenticação de 2 Fatores - UniFlix</title>
+    <link rel="stylesheet" href="../CSS/cadastro-styles.css">
+    <link rel="stylesheet" href="../CSS/catalogo-styles.css">
+    <link rel="stylesheet" href="../CSS/autenticacao-2fa-styles.css">
+            <link rel="icon" href="../IMG/icone.png" type="image/x-icon">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">UniFlix</div>
+                <a class="nav-btn btn-inicio" href="../index.html">Início</a>
+            </div>
+            <nav class="nav" id="nav">
+                <a class="nav-btn btn-filmes" href="catalogo.html">Filmes</a>
+                <a class="nav-btn" href="admin.html" id="btn-admin-nav" style="display: none;">Admin</a>
+                <input type="text" class="search-input" placeholder="Buscar filmes, séries..." id="searchInput">
+                <a class="nav-btn notification-icon">🔔</a>
+                <a class="nav-btn">Filmes</a>
+                <a class="nav-btn btn-perfil active" href="configuracoes.html" style="display: none;">Perfil</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="nav-btn btn-login-header">Entrar</a>
+                    <a href="cadastro.html" class="nav-btn btn-cadastro-header">Cadastrar</a>
+                </div>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Verificação de Segurança</h1>
+            <p>Por favor, complete a autenticação de 2 fatores para acessar sua conta.</p>
+        </section>
+
+        <section class="cadastro-container">
+            <div class="form-section">
+                <h2>Autenticação de 2 Fatores</h2>
+                <p class="form-subtitle">Escolha uma pergunta de segurança e insira a resposta.</p>
+
+                <form class="form-2fa" action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="pergunta_seguranca">Pergunta de Segurança</label>
+                        <select id="pergunta_seguranca" name="pergunta_seguranca" required>
+                            <option value="" disabled selected>Selecione uma opção</option>
+                            <option value="mae">Qual o nome da sua mãe?</option>
+                            <option value="nascimento">Qual a data do seu nascimento?</option>
+                            <option value="cep">Qual o CEP do seu endereço?</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resposta">Sua Resposta</label>
+                        <input type="text" id="resposta" name="resposta" placeholder="Insira sua resposta" required>
+                    </div>
+
+                    <button type="submit" class="btn-2fa">Enviar Resposta</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>UniFlix</h4>
+                <p>A melhor plataforma de streaming com o melhor catálogo completo e atualizações permanentes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 UniFlix. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="../JS/hamburguer.js"></script>
+    <script src="../JS/catalogo.js"></script>
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,871 @@
+/* Estilos específicos para o Painel Administrativo */
+
+.admin-main-content {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.admin-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.admin-header h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.admin-header p {
+    font-size: 16px;
+    color: #999;
+}
+
+/* Sub-navegação do Painel (Dashboard, Usuários, Conteúdo, etc.) */
+.admin-nav {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+}
+
+.admin-nav-btn {
+    background-color: transparent;
+    color: #999;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-radius: 4px 4px 0 0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-nav-btn:hover {
+    color: #ffffff;
+}
+
+.admin-nav-btn.active {
+    color: #00ff00;
+    border-bottom: 2px solid #00ff00;
+    font-weight: bold;
+}
+
+/* Ícones (usando Font Awesome ou similar, mas aqui simulado com texto) */
+.icon-dashboard::before { content: "📊"; margin-right: 5px; }
+.icon-users::before { content: "👥"; margin-right: 5px; }
+.icon-content::before { content: "🎬"; margin-right: 5px; }
+.icon-logs::before { content: "🔒"; margin-right: 5px; }
+.icon-add::before { content: "+"; margin-right: 5px; }
+
+/* Seções Admin */
+.admin-section {
+    display: none;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+/* Estilos para os cards de estatísticas (baseado no grupo12.png) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 120px;
+    border: 1px solid #222;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.1);
+}
+
+.stat-title {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.stat-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.stat-change {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.stat-change.positive {
+    color: #00ff00;
+}
+
+.stat-change.negative {
+    color: #ff0000;
+}
+
+.stat-icon {
+    font-size: 24px;
+    color: #00ff00;
+}
+
+/* Estilos para as seções de conteúdo (Conteúdo Mais Assistido, Novos Usuários) */
+.content-sections-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Ajuste conforme o layout do Figma */
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.content-section-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222;
+}
+
+.content-section-card h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-title {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.item-subtitle {
+    font-size: 12px;
+    color: #999;
+}
+
+.item-details {
+    text-align: right;
+}
+
+.item-value {
+    font-weight: bold;
+    color: #00ff00;
+}
+
+.item-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.active-admin {
+    color: #00ff00 !important;
+    font-weight: bold;
+}
+
+/* Estilos para Tabelas */
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table thead {
+    background-color: #0f0f0f;
+    border-bottom: 2px solid #333;
+}
+
+.admin-table th {
+    padding: 15px;
+    text-align: left;
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.admin-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #222;
+    color: #ffffff;
+}
+
+/* Centralizar coluna 2FA */
+.admin-table th.th-2fa,
+.admin-table td.td-2fa {
+    text-align: center;
+}
+
+/* Centralizar coluna Data de Entrada */
+.admin-table th.th-data-entrada,
+.admin-table td.td-data-entrada {
+    text-align: center;
+}
+
+/* Centralizar coluna Ações */
+.admin-table th.th-acoes,
+.admin-table td.td-acoes {
+    text-align: center;
+}
+
+/* Centralizar coluna Fator de Autenticação (2FA) nos logs */
+.admin-table th.th-2fa-logs,
+.admin-table td.td-2fa-logs {
+    text-align: center;
+}
+
+/* Centralizar coluna CPF em Usuários */
+.admin-table th.th-cpf,
+.admin-table td.td-cpf {
+    text-align: center;
+}
+
+/* Centralizar coluna Email em Usuários */
+.admin-table th.th-email,
+.admin-table td.td-email {
+    text-align: center;
+}
+
+/* Centralizar coluna CPF em Logs */
+.admin-table th.th-cpf-logs,
+.admin-table td.td-cpf-logs {
+    text-align: center;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #111;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.badge-success {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.badge-warning {
+    background-color: #ffaa00;
+    color: #000;
+}
+
+.badge-active {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.badge-inactive {
+    background-color: #ff4444;
+    color: #fff;
+}
+
+.badge-published {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.badge-draft {
+    background-color: #666;
+    color: #fff;
+}
+
+.badge-success-status {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.badge-error-status {
+    background-color: #ff4444;
+    color: #fff;
+}
+
+/* Botões de Ação */
+.btn-action {
+    background-color: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin: 0 3px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.btn-action:hover {
+    color: #00ff00;
+}
+
+.btn-action.delete:hover {
+    color: #ff4444;
+}
+
+/* Search Box */
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-input-admin {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.search-input-admin:focus {
+    outline: none;
+    border-color: #00ff00;
+    background-color: #111;
+}
+
+.search-input-admin::placeholder {
+    color: #666;
+}
+
+/* Logs Info */
+.logs-info {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+/* Formulário de Adicionar Conteúdo */
+.form-add-content {
+    margin-top: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-input,
+.form-textarea {
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #ffffff;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #00ff00;
+    background-color: #111;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #666;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-submit,
+.btn-draft {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.btn-submit:hover {
+    background-color: #00dd00;
+    transform: scale(1.05);
+}
+
+.btn-draft {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #333;
+}
+
+.btn-draft:hover {
+    border-color: #00ff00;
+    color: #00ff00;
+}
+
+/* Estilos para informações do usuário e botões de login/logout no header */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(0, 255, 0, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.user-name {
+    color: #00ff00;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-login {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.btn-login:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #ff4444 !important;
+    border: 1px solid #ff4444;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 68, 68, 0.1) !important;
+    color: #ff6666 !important;
+}
+
+/* Modal de Edição */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    margin: 5% auto;
+    padding: 0;
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 255, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.modal-header h2 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 24px;
+}
+
+.modal-close {
+    color: #999;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: #00ff00;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body .form-group {
+    margin-bottom: 20px;
+}
+
+.modal-body .form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn-cancel {
+    padding: 12px 30px;
+    border: 2px solid #333;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    color: #ffffff;
+}
+
+.btn-cancel:hover {
+    border-color: #ff4444;
+    color: #ff4444;
+}
+
+/* Responsividade para o Painel Administrativo */
+@media (max-width: 1024px) {
+    .content-sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .admin-nav-btn {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .admin-table {
+        font-size: 12px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 8px 10px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-draft {
+        width: 100%;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+
+    .modal-body .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+    }
+}
+
+/* Botão Filmes com fundo verde vibrante */
+.nav-btn.btn-filmes {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border: 2px solid #00ff00 !important;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.nav-btn.btn-filmes:hover,
+.nav-btn.btn-filmes:visited,
+.nav-btn.btn-filmes:link,
+.nav-btn.btn-filmes:active,
+.nav-btn.btn-filmes:focus {
+    text-decoration: none !important;
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border-color: #00ff00 !important;
+}
+
+.nav-btn.btn-filmes:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.02);
+}
+
+/* Estilos para Paginação */
+.pagination-container {
+    margin-top: 20px;
+    padding: 20px 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.pagination-btn {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #333;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 40px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #2a2a2a;
+    border-color: #00ff00;
+    color: #00ff00;
+}
+
+.pagination-btn.active {
+    background-color: #00ff00;
+    color: #000;
+    border-color: #00ff00;
+    font-weight: bold;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    color: #999;
+    padding: 0 5px;
+}
+
+.pagination-info {
+    color: #999;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Estilos para Filtro de Logs */
+.logs-filter-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.logs-search-box {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+}
+
+.logs-search-box .search-input-admin {
+    width: 100%;
+    height: 42px; /* Mesma altura dos outros elementos */
+    padding: 10px 15px;
+    box-sizing: border-box;
+}
+
+.filter-select-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.filter-select-container label {
+    color: #999;
+    font-size: 14px;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.filter-select {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 150px;
+    height: 42px; /* Mesma altura dos outros elementos */
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.filter-select:hover {
+    border-color: #00ff00;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #00ff00;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
+}
+
+.btn-search-logs {
+    background-color: #00ff00;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    height: 42px; /* Mesma altura dos outros elementos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-search-logs:hover {
+    background-color: #00dd00;
+    transform: scale(1.02);
+}
+
+.btn-clear-logs {
+    background-color: #333;
+    color: #ffffff;
+    border: 1px solid #555;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    height: 42px; /* Mesma altura dos outros elementos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-clear-logs:hover {
+    background-color: #444;
+    border-color: #666;
+}
+
+/* Responsividade para o filtro de logs */
+@media (max-width: 768px) {
+    .logs-filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .logs-search-box {
+        width: 100%;
+    }
+    
+    .filter-select-container {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .filter-select {
+        flex: 1;
+    }
+    
+    .btn-search-logs,
+    .btn-clear-logs {
+        width: 100%;
+    }
+}

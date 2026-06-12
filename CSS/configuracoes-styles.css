@@ -1,0 +1,749 @@
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Header/Navigation */
+.header {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ff00;
+    letter-spacing: 2px;
+}
+
+/* Botão Início ao lado do logo */
+.nav-btn.btn-inicio {
+    border: 2px solid #00ff00;
+    background-color: #1a1a1a;
+    color: #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.nav-btn.btn-inicio:hover,
+.nav-btn.btn-inicio:visited,
+.nav-btn.btn-inicio:link,
+.nav-btn.btn-inicio:active,
+.nav-btn.btn-inicio:focus {
+    text-decoration: none !important;
+    background-color: #1a1a1a;
+    color: #00ff00;
+    border-color: #00ff00;
+}
+
+.nav-btn.btn-inicio:hover {
+    background-color: rgba(0, 255, 0, 0.1);
+    transform: scale(1.02);
+}
+
+/* Botão Filmes com borda verde */
+.nav-btn.btn-filmes {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border: 2px solid #00ff00 !important;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.nav-btn.btn-filmes:hover,
+.nav-btn.btn-filmes:visited,
+.nav-btn.btn-filmes:link,
+.nav-btn.btn-filmes:active,
+.nav-btn.btn-filmes:focus {
+    text-decoration: none !important;
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border-color: #00ff00 !important;
+}
+
+.nav-btn.btn-filmes:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.02);
+}
+
+.nav-btn.btn-filmes.active {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border-color: #00ff00 !important;
+    text-decoration: none !important;
+}
+
+/* Botão Admin com fundo verde vibrante */
+#btn-admin-nav,
+.nav-btn#btn-admin-nav {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border: 2px solid #00ff00 !important;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+#btn-admin-nav:hover,
+#btn-admin-nav:visited,
+#btn-admin-nav:link,
+#btn-admin-nav:active,
+#btn-admin-nav:focus {
+    text-decoration: none !important;
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    border-color: #00ff00 !important;
+}
+
+#btn-admin-nav:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.02);
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    text-decoration: none !important;
+}
+
+.nav-btn:hover {
+    background-color: #333;
+    color: #00ff00;
+    text-decoration: none !important;
+}
+
+.nav-btn:visited,
+.nav-btn:link,
+.nav-btn:active,
+.nav-btn:focus {
+    text-decoration: none !important;
+}
+
+.nav-btn.active {
+    background-color: #00ff00;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Botões Perfil e Planos com borda cinza */
+.nav-btn[href*="configuracoes"],
+.nav-btn[href*="planos"],
+.nav-btn.btn-perfil,
+.nav-btn.btn-planos {
+    border: 2px solid #666 !important;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.nav-btn[href*="configuracoes"]:hover,
+.nav-btn[href*="planos"]:hover,
+.nav-btn.btn-perfil:hover,
+.nav-btn.btn-planos:hover {
+    background-color: rgba(102, 102, 102, 0.1) !important;
+    color: #ffffff !important;
+    border-color: #888 !important;
+}
+
+.nav-btn[href*="configuracoes"].active,
+.nav-btn[href*="planos"].active,
+.nav-btn.btn-perfil.active,
+.nav-btn.btn-planos.active {
+    background-color: rgba(102, 102, 102, 0.2) !important;
+    color: #ffffff !important;
+    border-color: #999 !important;
+}
+
+.search-input {
+    background-color: #333;
+    color: #ffffff;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #00ff00;
+    background-color: #222;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.notification-icon {
+    font-size: 18px;
+}
+
+/* Container para botões de autenticação no header */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Container para informações do usuário quando logado */
+.user-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Estilos para informações do usuário e botões de login/logout */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(0, 255, 0, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.user-name {
+    color: #00ff00;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-login-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.btn-login-header:hover,
+.btn-login-header:visited,
+.btn-login-header:link,
+.btn-login-header:active,
+.btn-login-header:focus {
+    text-decoration: none !important;
+}
+
+.btn-login-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+.btn-cadastro-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.btn-cadastro-header:hover,
+.btn-cadastro-header:visited,
+.btn-cadastro-header:link,
+.btn-cadastro-header:active,
+.btn-cadastro-header:focus {
+    text-decoration: none !important;
+}
+
+.btn-cadastro-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background-color: #1a1a1a !important;
+    color: #ff4444 !important;
+    border: 2px solid #ff4444 !important;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.btn-logout:hover,
+.btn-logout:visited,
+.btn-logout:link,
+.btn-logout:active,
+.btn-logout:focus {
+    text-decoration: none !important;
+    background-color: #1a1a1a !important;
+    color: #ff4444 !important;
+    border-color: #ff4444 !important;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 68, 68, 0.1) !important;
+    transform: scale(1.02);
+}
+
+.user-container .user-info {
+    margin: 0;
+    padding: 8px 20px;
+    min-width: 150px;
+    justify-content: center;
+}
+
+.user-container .user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Tabs Section */
+.tabs-section {
+    padding: 30px 0;
+    border-bottom: 1px solid #333;
+    margin-bottom: 40px;
+}
+
+.tabs-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background-color: transparent;
+    color: #999;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    position: relative;
+}
+
+.tab-btn:hover {
+    color: #00ff00;
+}
+
+.tab-btn.active {
+    color: #00ff00;
+    border-bottom-color: #00ff00;
+}
+
+/* Settings Content */
+.settings-content {
+    padding-bottom: 60px;
+}
+
+/* Settings Section */
+.settings-section {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.settings-section:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.1);
+}
+
+.section-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Settings Item */
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-item:hover {
+    background-color: rgba(0, 255, 0, 0.05);
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.item-info p {
+    font-size: 14px;
+    color: #999;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 32px;
+    margin-left: 20px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #555;
+    border-radius: 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.toggle-switch label::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    position: absolute;
+    left: 4px;
+}
+
+.toggle-switch input:checked + label {
+    background-color: #00ff00;
+}
+
+.toggle-switch input:checked + label::after {
+    left: calc(100% - 28px);
+    background-color: #ffffff;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #333;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: #00ff00;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-section p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #00ff00;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .tabs-container {
+        gap: 20px;
+    }
+
+    .tab-btn {
+        font-size: 14px;
+        padding: 8px 0;
+    }
+
+    .settings-section {
+        padding: 25px;
+    }
+
+    .settings-item {
+        padding: 15px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+        order: 3;
+    }
+
+    .tabs-container {
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .tab-btn {
+        font-size: 13px;
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+
+    .settings-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .section-header {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .settings-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+    }
+
+    .toggle-switch {
+        margin-left: 0;
+        margin-top: 15px;
+        align-self: flex-end;
+    }
+
+    .item-info h3 {
+        font-size: 15px;
+    }
+
+    .item-info p {
+        font-size: 13px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .tabs-section {
+        padding: 20px 0;
+        margin-bottom: 20px;
+    }
+
+    .tabs-container {
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .tab-btn {
+        font-size: 12px;
+        padding: 6px 8px;
+        white-space: nowrap;
+    }
+
+    .settings-section {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+
+    .section-header {
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .section-header h2 {
+        font-size: 16px;
+    }
+
+    .settings-item {
+        padding: 12px 0;
+    }
+
+    .item-info h3 {
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    .item-info p {
+        font-size: 12px;
+    }
+
+    .toggle-switch {
+        width: 50px;
+        height: 28px;
+        margin-top: 12px;
+    }
+
+    .toggle-switch label::after {
+        width: 20px;
+        height: 20px;
+    }
+
+    .toggle-switch input:checked + label::after {
+        left: calc(100% - 24px);
+    }
+
+    .settings-content {
+        padding-bottom: 40px;
+    }
+}
+

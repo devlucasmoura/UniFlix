@@ -1,0 +1,308 @@
+/* Barra de Acessibilidade */
+.accessibility-bar {
+    background-color: #2a2a2a;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #444;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 14px;
+}
+
+.accessibility-bar.high-contrast {
+    background-color: #ffffff;
+    border-bottom: 1px solid #000;
+}
+
+.accessibility-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.accessibility-btn {
+    background-color: #00ff00;
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.accessibility-btn:hover {
+    background-color: #00dd00;
+    transform: scale(1.05);
+}
+
+.accessibility-bar.high-contrast .accessibility-btn {
+    background-color: #000;
+    color: #fff;
+}
+
+.accessibility-bar.high-contrast .accessibility-btn:hover {
+    background-color: #333;
+}
+
+.font-size-controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.font-size-btn {
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-width: 35px;
+}
+
+.font-size-btn:hover {
+    background-color: #555;
+}
+
+.accessibility-bar.high-contrast .font-size-btn {
+    background-color: #000;
+    color: #fff;
+}
+
+.accessibility-bar.high-contrast .font-size-btn:hover {
+    background-color: #333;
+}
+
+/* Tema Alto Contraste */
+body.high-contrast {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .header {
+    background-color: #ffffff !important;
+    border-bottom: 2px solid #000000 !important;
+}
+
+/* Garantir que o logo fique preto */
+body.high-contrast .header .logo,
+body.high-contrast .header .logo a {
+    color: #000000 !important;
+}
+
+body.high-contrast .nav-btn {
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.high-contrast .nav-btn:hover {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.high-contrast .search-input {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+body.high-contrast .main-content {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast h5,
+body.high-contrast h6 {
+    color: #000000 !important;
+}
+
+body.high-contrast p,
+body.high-contrast span,
+body.high-contrast div,
+body.high-contrast label {
+    color: #000000 !important;
+}
+
+/* CORREÇÃO: Força background branco para elementos escuros e cards */
+body.high-contrast .form-section,
+body.high-contrast .plans-section,
+body.high-contrast .plan-card,
+body.high-contrast .content-card,
+body.high-contrast .settings-section,
+body.high-contrast .benefit-card,
+body.high-contrast .faq-item,
+body.high-contrast .content-section-card,
+body.high-contrast .stat-card,
+body.high-contrast .admin-table thead,
+body.high-contrast .list-item,
+body.high-contrast .admin-main-content,
+body.high-contrast .hero-carousel,
+body.high-contrast .carousel-item {
+    background-color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+/* CORREÇÃO: Força background de inputs para branco */
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea,
+body.high-contrast .form-group input {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+/* CORREÇÃO: Texto de inputs readonly (como o 2FA) */
+body.high-contrast input[readonly] {
+    background-color: #f0f0f0 !important; /* Levemente cinza para indicar que é readonly */
+    color: #000000 !important;
+}
+
+/* CORREÇÃO: Botões e links principais para Preto/Branco */
+body.high-contrast .btn-cadastro,
+body.high-contrast .btn-primary,
+body.high-contrast .btn-play,
+body.high-contrast .btn-plan-primary,
+body.high-contrast .btn-error-primary,
+body.high-contrast .btn-2fa,
+body.high-contrast .btn-submit,
+body.high-contrast .btn-plan {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+body.high-contrast .btn-cadastro:hover,
+body.high-contrast .btn-primary:hover,
+body.high-contrast .btn-play:hover,
+body.high-contrast .btn-plan-primary:hover,
+body.high-contrast .btn-error-primary:hover,
+body.high-contrast .btn-2fa:hover,
+body.high-contrast .btn-submit:hover,
+body.high-contrast .btn-plan:hover {
+    background-color: #333333 !important;
+}
+
+/* Botões secundários/limpar */
+body.high-contrast .btn-secondary,
+body.high-contrast .btn-draft,
+body.high-contrast .btn-error-secondary,
+body.high-contrast .btn-clear-logs,
+body.high-contrast .btn-limpar {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+body.high-contrast .btn-secondary:hover,
+body.high-contrast .btn-draft:hover,
+body.high-contrast .btn-error-secondary:hover,
+body.high-contrast .btn-clear-logs:hover,
+body.high-contrast .btn-limpar:hover {
+    background-color: #cccccc !important;
+}
+
+/* CORREÇÃO: Cores dos elementos de destaque/badges/ícones que eram verdes */
+body.high-contrast .stat-icon,
+body.high-contrast .badge-success,
+body.high-contrast .badge-published,
+body.high-contrast .badge-success-status,
+body.high-contrast .plan-icon,
+body.high-contrast .price,
+body.high-contrast .check,
+body.high-contrast .item-value,
+body.high-contrast .user-name,
+body.high-contrast .admin-table th,
+body.high-contrast .login-link a,
+body.high-contrast .footer-section h4 {
+    color: #000000 !important;
+    background-color: transparent !important;
+}
+
+body.high-contrast .badge-draft {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+}
+
+body.high-contrast .badge-error-status {
+    background-color: #ffcccc !important;
+    color: #ff0000 !important;
+    border: 1px solid #ff0000 !important;
+}
+
+/* CORREÇÃO: Header/Footer e itens do footer */
+body.high-contrast .footer {
+    background-color: #ffffff !important;
+    border-top: 2px solid #000000 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .footer a {
+    color: #000000 !important;
+}
+
+body.high-contrast .footer a:hover {
+    color: #333333 !important;
+    text-decoration: underline !important;
+}
+
+/* Ajustar bordas de elementos internos para preto */
+body.high-contrast .list-item,
+body.high-contrast .section-header,
+body.high-contrast .footer-bottom,
+body.high-contrast .admin-table td {
+    border-color: #000000 !important;
+}
+
+/* Ajustar cores de erro */
+body.high-contrast .erro {
+    color: #ff0000 !important;
+    background: #ffffff !important;
+    border-left: 3px solid #ff0000 !important;
+}
+
+/* Tamanhos de Fonte - Agora controlado dinamicamente via JavaScript */
+/* O zoom é aplicado via CSS zoom property no html/body, escalando toda a página proporcionalmente */
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .accessibility-bar {
+        padding: 6px 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .accessibility-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .accessibility-btn {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+    
+    .font-size-btn {
+        padding: 5px 8px;
+        font-size: 14px;
+        min-width: 30px;
+    }
+}

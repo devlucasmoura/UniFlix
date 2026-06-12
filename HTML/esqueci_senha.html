@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueci a Senha - UniFlix</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <link rel="stylesheet" href="../CSS/cadastro-styles.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/accessibility.css">
+            <link rel="icon" href="../IMG/icone.png" type="image/x-icon">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">UniFlix</div>
+                <a class="nav-btn btn-inicio" href="../index.html">Início</a>
+            </div>
+            <nav class="nav" id="nav">
+                <a class="nav-btn btn-filmes" href="catalogo.html">Filmes</a>
+                <input type="text" class="search-input" placeholder="Buscar filmes, séries...">
+                <a class="nav-btn notification-icon">🔔</a>
+                <a class="nav-btn btn-planos" href="planos.html">Planos</a>
+                <a class="nav-btn" href="cadastro.html">Cadastro</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="nav-btn btn-login-header">Entrar</a>
+                    <a href="cadastro.html" class="nav-btn btn-cadastro-header">Cadastrar</a>
+                </div>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Recuperação de Senha</h1>
+            <p>Insira seu e-mail para receber as instruções de redefinição de senha.</p>
+        </section>
+
+        <section class="cadastro-container" style="grid-template-columns: 1fr;">
+            <div class="form-section">
+                <h2 id="form-title">Recuperar Acesso</h2>
+                <p class="form-subtitle" id="form-subtitle-text">Enviaremos um link de redefinição para o seu e-mail.</p>
+
+                <form class="cadastro-form" id="recovery-form">
+                    <div id="step-1">
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required>
+                        </div>
+                        <button type="submit" class="btn-cadastro">Enviar Link de Redefinição</button>
+                    </div>
+
+                    <div id="step-2" style="display: none;">
+                        <div class="form-group">
+                            <label for="token">Código de Verificação</label>
+                            <input type="text" id="token" placeholder="Insira o código recebido" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="novaSenha">Nova Senha</label>
+                            <div class="password-input">
+                                <input type="password" id="novaSenha" placeholder="Crie uma nova senha forte" required>
+                                <button type="button" class="toggle-password">👁</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmaNovaSenha">Confirme a Nova Senha</label>
+                            <div class="password-input">
+                                <input type="password" id="confirmaNovaSenha" placeholder="Repita a nova senha" required>
+                                <button type="button" class="toggle-password">👁</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-cadastro">Redefinir Senha</button>
+                    </div>
+                </form>
+
+                <p class="login-link">Lembrou da senha? <a href="../index.html">Faça login</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>UniFlix</h4>
+                <p>A melhor plataforma de streaming com o melhor catálogo completo e atualizações permanentes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 UniFlix. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+<script src="../JS/auth.js"></script>
+<script src="../JS/accessibility.js"></script>
+</body>
+</html>

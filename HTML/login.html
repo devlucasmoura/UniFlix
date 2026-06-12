@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - UniFlix</title>
+    <link rel="stylesheet" href="../CSS/cadastro-styles.css">
+    <link rel="stylesheet" href="../CSS/catalogo-styles.css">
+    <link rel="stylesheet" href="../CSS/notifications.css">
+    <link rel="stylesheet" href="../CSS/accessibility.css">
+            <link rel="icon" href="../IMG/icone.png" type="image/x-icon">
+    <style>
+        /* Estilos específicos para deixar o login mais compacto */
+        .login-page .cadastro-container {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .login-page .form-section {
+            padding: 30px 25px;
+        }
+        
+        .login-page .hero-section {
+            padding: 60px 20px;
+            margin: 40px 0;
+        }
+        
+        .login-page .hero-section h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .login-page .hero-section p {
+            font-size: 15px;
+        }
+        
+        .login-page .form-section h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        .login-page .form-subtitle {
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        
+        .login-page .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .login-page .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .login-page .btn-cadastro {
+            margin-top: 0;
+            padding: 12px 25px;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .login-page .btn-limpar {
+            background-color: #666 !important;
+            color: #fff !important;
+        }
+        
+        .login-page .btn-limpar:hover {
+            background-color: #777 !important;
+        }
+        
+        .login-page .login-link {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">UniFlix</div>
+                <a class="nav-btn btn-inicio" href="../index.html">Início</a>
+            </div>
+            <nav class="nav" id="nav">
+                <a class="nav-btn" href="admin.html" id="btn-admin-nav" style="display: none;">Admin</a>
+                <input type="text" class="search-input" placeholder="Buscar filmes, séries..." id="searchInput">
+                <a class="nav-btn notification-icon">🔔</a>
+                <a class="nav-btn btn-perfil active" href="configuracoes.html" style="display: none;">Perfil</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="nav-btn btn-login-header">Entrar</a>
+                    <a href="cadastro.html" class="nav-btn btn-cadastro-header">Cadastrar</a>
+                </div>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Acesse sua Conta</h1>
+            <p>Entre com seu e-mail e senha para continuar assistindo</p>
+        </section>
+
+        <section class="cadastro-container" style="grid-template-columns: 1fr;">
+            <div class="form-section">
+                <h2>Login</h2>
+                <p class="form-subtitle">Insira suas credenciais</p>
+
+                <form class="cadastro-form" action="login.php" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input">
+                            <input type="password" id="senha" name="senha" placeholder="Sua senha" required>
+                            <button type="button" class="toggle-password">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-cadastro">Enviar</button>
+                        <button type="button" class="btn-cadastro btn-limpar" id="btn-limpar-login">Limpar</button>
+                    </div>
+                </form>
+
+                <p class="login-link">Esqueceu a senha? <a href="esqueci_senha.html">Clique aqui</a></p>
+                <p class="login-link">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>UniFlix</h4>
+                <p>A melhor plataforma de streaming com o melhor catálogo completo e atualizações permanentes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="planos.html">Planos</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 UniFlix. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="../JS/notifications.js"></script>
+    <script src="../JS/hamburguer.js"></script>
+    <script src="../JS/catalogo.js"></script>
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/accessibility.js"></script>
+    <script>
+        // Validação do formulário de login
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.cadastro-form');
+            const email = document.getElementById('email');
+            const senha = document.getElementById('senha');
+            const btnLimpar = document.getElementById('btn-limpar-login');
+
+            // Função para limpar formulário
+            function limparFormulario() {
+                email.value = '';
+                senha.value = '';
+                document.querySelectorAll('.erro').forEach(div => div.remove());
+                const inputs = document.querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.classList.remove('error', 'invalid');
+                    input.style.border = '';
+                });
+            }
+
+            // Botão Limpar
+            if (btnLimpar) {
+                btnLimpar.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    limparFormulario();
+                });
+            }
+
+            // Validação antes de enviar
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Limpa erros anteriores
+                    document.querySelectorAll('.erro').forEach(div => div.remove());
+
+                    // Validação: campos obrigatórios (Regra 1)
+                    let temErro = false;
+
+                    if (!email.value.trim()) {
+                        mostrarErro(email, 'O campo email é obrigatório.');
+                        temErro = true;
+                    }
+
+                    if (!senha.value.trim()) {
+                        mostrarErro(senha, 'O campo senha é obrigatório.');
+                        temErro = true;
+                    }
+
+                    if (temErro) {
+                        e.preventDefault();
+                    }
+                });
+            }
+
+            // Função para mostrar erro
+            function mostrarErro(campo, mensagem) {
+                const erro = document.createElement('div');
+                erro.className = 'erro';
+                erro.style.color = '#ff4444';
+                erro.style.fontSize = '12px';
+                erro.style.marginTop = '5px';
+                erro.style.padding = '5px';
+                erro.style.background = 'rgba(255, 68, 68, 0.1)';
+                erro.style.borderRadius = '4px';
+                erro.style.borderLeft = '3px solid #ff4444';
+                erro.textContent = mensagem;
+                campo.insertAdjacentElement('afterend', erro);
+                campo.classList.add('error');
+                campo.style.border = '2px solid #ff4444';
+            }
+        });
+    </script>
+</body>
+</html>

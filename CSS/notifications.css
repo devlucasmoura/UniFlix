@@ -1,0 +1,190 @@
+/* Sistema de Notificações (Toasts) */
+
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    pointer-events: none;
+}
+
+.notification {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    pointer-events: auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.notification-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.notification-message {
+    flex: 1;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.notification-close:hover {
+    color: #ffffff;
+}
+
+/* Barra de progresso */
+.notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: #00ff00;
+    width: 100%;
+    transform-origin: left;
+    animation: notificationProgress 4000ms linear;
+}
+
+/* Cores por tipo */
+.notification-success {
+    border-left: 4px solid #00ff00;
+}
+
+.notification-success .notification-progress {
+    background-color: #00ff00;
+}
+
+.notification-success .notification-icon {
+    color: #00ff00;
+}
+
+.notification-error {
+    border-left: 4px solid #ff4444;
+}
+
+.notification-error .notification-progress {
+    background-color: #ff4444;
+}
+
+.notification-error .notification-icon {
+    color: #ff4444;
+}
+
+.notification-warning {
+    border-left: 4px solid #ffaa00;
+}
+
+.notification-warning .notification-progress {
+    background-color: #ffaa00;
+}
+
+.notification-warning .notification-icon {
+    color: #ffaa00;
+}
+
+.notification-info {
+    border-left: 4px solid #00aaff;
+}
+
+.notification-info .notification-progress {
+    background-color: #00aaff;
+}
+
+.notification-info .notification-icon {
+    color: #00aaff;
+}
+
+/* Animação da barra de progresso */
+@keyframes notificationProgress {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .notification-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .notification {
+        transform: translateY(-100px);
+    }
+    
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+
+/* Efeito hover */
+.notification:hover {
+    box-shadow: 0 6px 25px rgba(0, 255, 0, 0.15);
+}
+
+.notification-success:hover {
+    border-color: #00ff00;
+    box-shadow: 0 6px 25px rgba(0, 255, 0, 0.2);
+}
+
+.notification-error:hover {
+    border-color: #ff4444;
+    box-shadow: 0 6px 25px rgba(255, 68, 68, 0.2);
+}
+
+.notification-warning:hover {
+    border-color: #ffaa00;
+    box-shadow: 0 6px 25px rgba(255, 170, 0, 0.2);
+}
+
+.notification-info:hover {
+    border-color: #00aaff;
+    box-shadow: 0 6px 25px rgba(0, 170, 255, 0.2);
+}
+

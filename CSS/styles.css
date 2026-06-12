@@ -1,0 +1,649 @@
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Header/Navigation */
+.header {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Menu Hamburguer */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 3px 0;
+    border-radius: 3px;
+    transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55), 
+                opacity 0.25s ease;
+    transform-origin: center;
+}
+
+/* Quando clicado (vira X) */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.5);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ff00;
+    letter-spacing: 2px;
+}
+.logo > a {
+    text-decoration: none;
+}
+.logo > a:visited {
+    text-decoration: none; color: #00ff00;
+}
+
+/* Botão Início ao lado do logo */
+.nav-btn.btn-inicio {
+    border: 2px solid #00ff00;
+    background-color: transparent;
+    color: #00ff00;
+    font-weight: bold;
+    padding: 6px 15px;
+}
+
+.nav-btn.btn-inicio:hover {
+    background-color: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+    border-color: #00ff00;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.nav-btn:hover {
+    background-color: #333;
+    color: #00ff00;
+}
+
+.nav-btn:first-child:not(.btn-login):not(.btn-logout) {
+    background-color: #00ff00;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Botão Filmes com borda verde */
+.nav-btn.btn-filmes {
+    border: 2px solid #00ff00;
+    background-color: transparent;
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.nav-btn.btn-filmes:hover {
+    background-color: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+    border-color: #00ff00;
+}
+
+.nav-btn.btn-filmes.active {
+    background-color: #00ff00;
+    color: #000;
+    border-color: #00ff00;
+}
+
+/* Botões Perfil e Planos com borda cinza */
+.nav-btn[href*="configuracoes"],
+.nav-btn[href*="planos"],
+.nav-btn.btn-perfil,
+.nav-btn.btn-planos {
+    border: 2px solid #666 !important;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.nav-btn[href*="configuracoes"]:hover,
+.nav-btn[href*="planos"]:hover,
+.nav-btn.btn-perfil:hover,
+.nav-btn.btn-planos:hover {
+    background-color: rgba(102, 102, 102, 0.1) !important;
+    color: #ffffff !important;
+    border-color: #888 !important;
+}
+
+.nav-btn[href*="configuracoes"].active,
+.nav-btn[href*="planos"].active,
+.nav-btn.btn-perfil.active,
+.nav-btn.btn-planos.active {
+    background-color: rgba(102, 102, 102, 0.2) !important;
+    color: #ffffff !important;
+    border-color: #999 !important;
+}
+
+.notification-icon {
+    font-size: 18px;
+}
+
+/* Estilos para informações do usuário e botões de login/logout */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(0, 255, 0, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.user-name {
+    color: #00ff00;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-login {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.btn-login:hover {
+    background-color: #00dd00 !important;
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #ff4444 !important;
+    border: 1px solid #ff4444;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 68, 68, 0.1) !important;
+    color: #ff6666 !important;
+}
+
+/* Container para botões de autenticação no header */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Container para informações do usuário quando logado */
+.user-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Ajustar user-info quando está dentro do user-container */
+.user-container .user-info {
+    margin: 0;
+    padding: 8px 20px;
+    min-width: 150px;
+    justify-content: center;
+}
+
+.user-container .user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Botão de Login no header */
+.btn-login-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-login-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+/* Botão de Cadastro no header */
+.btn-cadastro-header {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #00ff00;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-cadastro-header:hover {
+    background-color: #00ff00 !important;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('imagem') center/cover;
+    padding: 60px 20px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: #cccccc;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.btn-primary:hover {
+    background-color: #00dd00;
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #000;
+}
+
+.hero-carousel {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.carousel-item {
+    flex-shrink: 0;
+    width: 150px;
+    height: 220px;
+    border: 3px solid #8b0000;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.search-input {
+    background-color: #333;
+    color: #ffffff;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #00ff00;
+    background-color: #222;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.carousel-item:hover {
+    transform: scale(1.05);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Content Sections */
+.content-section {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.content-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.content-card {
+    background-color: #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 255, 0, 0.2);
+}
+
+.content-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.content-card h3 {
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #333;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: #00ff00;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-section p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #00ff00;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .hero-carousel {
+        width: 100%;
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #1a1a1a;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        overflow: hidden;
+        max-height: 0;                 /* escondido inicialmente */
+        opacity: 0;
+        transform: translateY(-20px);  /* começa um pouco acima */
+        transition:
+        max-height 1s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    .nav.active {
+        max-height: 500px;             /* suficiente para conter todos os links */
+        opacity: 1;
+        transform: translateY(0);      /* desce suavemente */
+        padding: 20px 0;
+    }
+
+    .nav-btn {
+        width: 90%;
+        text-align: left;
+        padding: 12px 20px;
+        margin: 5px 0;
+        border-radius: 4px;
+    }
+
+    
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .content-section h2 {
+        font-size: 22px;
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    .btn-login-header,
+    .btn-cadastro-header {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .carousel-item {
+        width: 120px;
+        height: 180px;
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
